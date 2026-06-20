@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Father's Day, Abah! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #080814;
+      --card:    #10102a;
+      --card2:   #15153a;
+      --border:  rgba(120, 120, 220, 0.18);
+      --cyan:    #22d3ee;
+      --orange:  #fb923c;
+      --green:   #4ade80;
+      --pink:    #f472b6;
+      --yellow:  #fbbf24;
+      --text:    #e2e8f0;
+      --muted:   #8892b0;
+      --mono:    'JetBrains Mono', monospace;
+      --sans:    'Plus Jakarta Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* FLOATING BG EMOJIS  */
+    .floaties { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .floatie  { position: absolute; opacity: 0.07; animation: floatUp linear infinite; }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      8%   { opacity: 0.07; }
+      92%  { opacity: 0.07; }
+      100% { transform: translateY(-10vh)  rotate(360deg); opacity: 0; }
+    }
+
+    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+    /*  LAYOUT  */
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 680px; margin: 0 auto;
+      padding: 1.5rem 1.25rem 2rem;
+    }
+
+    /*  TICKET HEADER  */
+    .ticket {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      animation: slideDown 0.7s ease both;
+    }
+    .ticket-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+    .ticket-id  { color: var(--cyan); font-weight: 700; font-size: 0.78rem; }
+    .badge {
+      background: rgba(74,222,128,.12);
+      color: var(--green);
+      border: 1px solid rgba(74,222,128,.28);
+      padding: 0.18rem 0.6rem;
+      border-radius: 100px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .ticket-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 1rem;
+    }
+    .tf span:first-child { color: rgba(34,211,238,.55); }
+    .tf span:last-child  { color: var(--text); }
+
+    /*  HERO  */
+    .hero { text-align: center; padding: 2.5rem 1rem 1.5rem; animation: fadeUp 0.8s .25s ease both; }
+    .hero-emoji { font-size: 4rem; display: block; margin-bottom: .75rem; animation: bounce 2.2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .hero h1 {
+      font-size: clamp(2.1rem, 8vw, 3.6rem);
+      font-weight: 800; line-height: 1.12;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--pink) 50%, var(--orange) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: .65rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%,100% { filter: drop-shadow(0 0 8px rgba(34,211,238,.3)); }
+      50%      { filter: drop-shadow(0 0 22px rgba(244,114,182,.45)); }
+    }
+    .hero-sub { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+    .hero-sub .hl { color: var(--green); }
+
+    /*  STAT CARDS  */
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: .7rem; margin: 1.75rem 0; animation: fadeUp .8s .45s ease both; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: .9rem .6rem; text-align: center;
+      transition: transform .2s, border-color .2s;
+    }
+    .stat:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .stat-val   { display: block; font-family: var(--mono); font-size: 1.45rem; font-weight: 700; color: var(--cyan); margin-bottom: .2rem; }
+    .stat-lbl   { font-size: .62rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; line-height: 1.35; }
+
+    /*  SECTIONS  */
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem 1.3rem;
+      margin-bottom: 1.1rem;
+    }
+    .section-title {
+      font-family: var(--mono); font-size: .68rem; color: var(--cyan);
+      text-transform: uppercase; letter-spacing: .12em;
+      margin-bottom: 1.1rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* REASONS LIST */
+    .reasons { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .reason {
+      display: flex; align-items: flex-start; gap: .75rem;
+      background: var(--card2); border-radius: 10px; padding: .85rem .9rem;
+      transition: background .2s;
+    }
+    .reason:hover { background: rgba(34,211,238,.05); }
+    .ri  { font-size: 1.35rem; flex-shrink: 0; margin-top: .05rem; }
+    .rt  { font-weight: 700; font-size: .88rem; color: var(--text); margin-bottom: .2rem; }
+    .rd  { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+    .rd code {
+      font-family: var(--mono);
+      background: rgba(34,211,238,.1); color: var(--cyan);
+      padding: .1rem .3rem; border-radius: 4px; font-size: .72rem;
+    }
+
+    /* LETTER */
+    .letter-meta {
+      font-family: var(--mono); font-size: .7rem; color: var(--muted);
+      display: grid; gap: .28rem;
+      margin-bottom: 1.1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+    }
+    .letter-meta .lk { color: var(--orange); }
+    .letter-body { font-size: .88rem; line-height: 1.9; color: var(--text); }
+    .letter-body p { margin-bottom: .9rem; }
+    .letter-body p:last-of-type { margin-bottom: 0; }
+    .hl2 { color: var(--cyan); font-weight: 700; }
+    .letter-sign {
+      margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border);
+      font-family: var(--mono); font-size: .74rem; color: var(--muted); line-height: 1.7;
+    }
+    .letter-sign strong { color: var(--pink); }
+
+    /*  CTA  */
+    .cta-wrap { text-align: center; padding: 2rem 1rem 1rem; }
+    .cta-hint { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-bottom: .9rem; }
+    .cta-btn {
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      border: none; color: #05050f;
+      font-family: var(--sans); font-weight: 800; font-size: 1.05rem;
+      padding: 1rem 2.4rem; border-radius: 100px;
+      cursor: pointer; letter-spacing: .01em;
+      transition: transform .2s, box-shadow .2s;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .cta-btn:hover { transform: scale(1.06); box-shadow: 0 0 32px rgba(34,211,238,.4); animation: none; }
+    .cta-btn:active { transform: scale(.97); }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0   rgba(34,211,238,.4); }
+      50%      { box-shadow: 0 0 0 14px rgba(34,211,238,0); }
+    }
+    .cta-sub { font-family: var(--mono); font-size: .68rem; color: var(--muted); margin-top: .7rem; }
+
+    /*  FOOTER  */
+    .footer {
+      text-align: center; padding: 1.5rem 1rem 1rem;
+      font-family: var(--mono); font-size: .68rem; color: var(--muted); line-height: 1.9;
+    }
+    .footer .fc { color: var(--cyan); }
+    .footer .fp { color: var(--pink); }
+
+    /*  SCROLL REVEAL  */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /*  KEYFRAMES  */
+    @keyframes slideDown { from { opacity:0; transform:translateY(-18px); } to { opacity:1; transform:none; } }
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(22px);  } to { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+
+<!-- Floating bg -->
+<div class="floaties" id="floaties"></div>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+
+  <!-- TICKET HEADER  -->
+  <div class="ticket">
+    <div class="ticket-top">
+      <span class="ticket-id">🎫 TICKET #ABH-0621-2026</span>
+      <span class="badge">✓ RESOLVED WITH LOVE</span>
+    </div>
+    <div class="ticket-grid">
+      <div class="tf"><span>SUBJECT:&nbsp;</span><span>Father's Day Appreciation</span></div>
+      <div class="tf"><span>PRIORITY:&nbsp;</span><span style="color:#f87171">🔴 CRITICAL</span></div>
+      <div class="tf"><span>FROM:&nbsp;</span><span>Your Pretty Gorgeous Princess 👸</span></div>
+      <div class="tf"><span>CATEGORY:&nbsp;</span><span>Abah Appreciation</span></div>
+    </div>
+  </div>
+
+  <!--  HERO  -->
+  <div class="hero">
+    <span class="hero-emoji">👨‍💻</span>
+    <h1>Happy Father's Day,<br>Abah!</h1>
+    <p class="hero-sub">// <span class="hl">system.uptime(abah)</span> → 100% no cap, built different.</p>
+  </div>
+
+  <!--  STATS  -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-val">100%</span>
+      <span class="stat-lbl">Uptime as a Father</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">∞</span>
+      <span class="stat-lbl">Support Tickets Resolved</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">20+</span>
+      <span class="stat-lbl">Years in Service ❤️</span>
+    </div>
+  </div>
+
+  <!--  PERFORMANCE REVIEW  -->
+  <div class="section reveal">
+    <div class="section-title">🏆 Abah — Annual Performance Review</div>
+    <ul class="reasons">
+
+      <li class="reason">
+        <span class="ri">🪳</span>
+        <div>
+          <div class="rt">On-Site Technician & Lipas Halau Expert</div>
+          <div class="rd">Always fixing something — the WiFi, the car, a leaking pipe, or that one lipas that sometimes appeared out of no where.🔧</div>
+        </div>
+      </li>
+
+      <li class="reason">
+        <span class="ri">🛠️</span>
+        <div>
+          <div class="rt">Runs on abah.exe (Beta Version)</div>
+          <div class="rd">Works full day, comes home, somehow still functional. Not always bug-free, Communication patches are lagging sometimes 💀.but honestly? Still the (second) most reliable software we have. <code>abah.exe: 21+ years, no forced shutdown.</code></div>
+        </div>
+      </li>
+
+      <li class="reason">
+        <span class="ri">🐛</span>
+        <div>
+          <div class="rt">The Greatest Bug Fixer in the House</div>
+          <div class="rd">Didn't just fix servers — fixed us(well sometimes.) Didn't just patch server errors—patched my entire life when I hit a major runtime error. Every bad grade or "Abah, what am I doing with my life" crisis was resolved without a system rollback. debug(anak) -> absolutely ate. </code></div>
+        </div>
+      </li>
+
+      <li class="reason">
+        <span class="ri">☁️</span>
+        <div>
+          <div class="rt">Questionable Wisdom™ (Still Better Than Google) OppenAI Could Never™</div>
+          <div class="rd">Sometimes has the answer. Sometimes just says <code>"cari sendiri lah."</code> A bit stoic, gives advice that's <em>somewhat</em> useful. Either way you end up learning something. Doesn't track our data either. Google and Apple could never. 🙏And Honestly? The ultimate prompt engineering. Teaches self-reliance, tracks zero user data, completely open-source. ChatGPT is shaking. 🤫</div>
+        </div>
+      </li>
+
+      <li class="reason">
+        <span class="ri">💳</span>
+        <div>
+          <div class="rt">Personal ATM Machine (No PIN Required)</div>
+          <div class="rd">Available 24/7 for emergency funding requests (highly volatile market). Zero transaction fees, just requires catching him at peak mood. Subject to random budget cuts based on "abah's internal bank limit" LMAO. We love a financially responsible king. 💸💸</div>
+        </div>
+      </li>
+
+      <li class="reason">
+        <span class="ri">💚</span>
+        <div>
+          <div class="rt">Head of Content Subscriptions & Matcha Logistics</div>
+          <div class="rd">Managed the golden era budget by funding my highly expensive novel book addiction from childhood to adulthood (RIP to that legendary pipeline, gone but never forgotten 😭). Has officially migrated the project budget to fund my current status as a certified matcha addict. Always approving emergency CBTL liquidity requests because he knows his daughter runs entirely on premium green tea power. but the ROI is a top-tier, matcha-fueled daughter who loves you tons. 10/10 portfolio management. 🟩✨</code></div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- ── LETTER ── -->
+  <div class="section reveal">
+    <div class="section-title">💌 Appreciation Letter</div>
+    <div class="letter-meta">
+      <div><span class="lk">TO:&nbsp;&nbsp;&nbsp;&nbsp;</span>Abah (functional IT Manager & father)</div>
+      <div><span class="lk">FROM:&nbsp;&nbsp;</span>Your Pretty Gorgeous Princess 👸 (still scared of JavaScript and node js😅)</div>
+      <div><span class="lk">DATE:&nbsp;&nbsp;</span>21 June 2026</div>
+      <div><span class="lk">SUBJECT:</span>Annual Abah Appreciation — URGENT & (slightly) Overdue</div>
+    </div>
+    <div class="letter-body">
+      <p>Dear Abah,</p>
+      <p>I know this website was supposed to be fancier. I know I'm only in diploma and I only know HTML and CSS and a bunch of front end stuff (please don't ask about JavaScript, Abah — nanti lah, I'm begging 😭). But I made this for you today, and I hope it's enough to show that I am thankful to you.</p>
+      <p>You've spent your whole career managing servers, deadlines, and entire IT teams. But the greatest project you ever managed was <span class="hl2">us</span>. No KPI, no sprint review, and no monitoring dashboard can ever measure how much you've given this family — even if you messed up sometimes. 😅</p>
+      <p>I'm still debugging myself — still figuring out what I'm doing, still making errors, still forgetting to save my work. But you always helped me restore from backup. You never gave up on this project, even when I was being difficult.</p>
+      <p>So thank you, Abah. For being the <span class="hl2">for being the official neck of our family. Because let's be real, 
+Ibu is obviously the Head of the Department (absolute CEO/Product Owner energy, we don't 
+mess with her hierarchy 💀)</span>. but you are the crucial neck that keeps the head turning 
+and the system running. The backend server that never crashes under her management.
+I love you more than low-latency fiber internet and an unlimited CBTL matcha budget. 
+And as a tech student, that is a massive statement. 📶🍵❤️ 📶🍵❤️</p>
+      <div class="letter-sign">
+        Dengan penuh sayang,<br>
+        <strong>Your front-end princess & resident barbie 👑💅 💻</strong><br><br>
+        p/s: Terima kasih for literally everything, Abah. 🙏<br>
+        p/p/s: Selamat Hari Abah! 🌟
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="cta-wrap reveal">
+    <p class="cta-hint">// one more thing...</p>
+    <button class="cta-btn" onclick="boom()">🎉 Happy Father's Day, Abah!</button>
+    <p class="cta-sub">← tap me!</p>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer reveal">
+    <div>Made with ❤️ &amp; very basic HTML + CSS</div>
+    <div>Powered by <span class="fc">love.js</span> | No JavaScript and Node js was harmed (because I suck at it💀)</div>
+    <div>this is my father's day appreciation, <span class="fp">Abah</span> 🌟</div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+  /* ── Floating emojis ── */
+  const emoji = ['💻','🛠️','❤️','🎉','📶','☁️','🔐','⭐','💙','🌟'];
+  const f = document.getElementById('floaties');
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div');
+    d.className = 'floatie';
+    d.textContent = emoji[i % emoji.length];
+    d.style.cssText = `
+      left: ${Math.random()*100}vw;
+      font-size: ${1 + Math.random()*1.6}rem;
+      animation-duration: ${12 + Math.random()*22}s;
+      animation-delay: ${Math.random()*18}s;
+    `;
+    f.appendChild(d);
+  }
+
+  /* ── Scroll reveal ── */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ── Confetti ── */
+  function boom() {
+    const cv = document.getElementById('confetti');
+    const cx = cv.getContext('2d');
+    cv.width  = window.innerWidth;
+    cv.height = window.innerHeight;
+
+    const cols = ['#22d3ee','#f472b6','#fb923c','#4ade80','#fbbf24','#818cf8','#ff6b6b'];
+    const ps = Array.from({length:200}, () => ({
+      x: Math.random() * cv.width,
+      y: -20 - Math.random() * 80,
+      w: 6 + Math.random() * 8,
+      h: 10 + Math.random() * 6,
+      color: cols[Math.floor(Math.random()*cols.length)],
+      vx: (Math.random()-.5) * 7,
+      vy: 2.5 + Math.random() * 5,
+      rot: Math.random() * 360,
+      rs: (Math.random()-.5) * 9,
+      op: 1
+    }));
+
+    let raf;
+    (function draw() {
+      cx.clearRect(0,0,cv.width,cv.height);
+      let alive = false;
+      ps.forEach(p => {
+        if (p.op <= 0) return;
+        alive = true;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.09;
+        p.rot += p.rs;
+        if (p.y > cv.height * .72) p.op -= 0.018;
+        cx.save();
+        cx.translate(p.x, p.y);
+        cx.rotate(p.rot * Math.PI / 180);
+        cx.globalAlpha = Math.max(0, p.op);
+        cx.fillStyle = p.color;
+        cx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        cx.restore();
+      });
+      if (alive) raf = requestAnimationFrame(draw);
+      else cx.clearRect(0,0,cv.width,cv.height);
+    })();
+  }
+</script>
+</body>
+</html>
